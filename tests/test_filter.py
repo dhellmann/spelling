@@ -14,6 +14,8 @@ from enchant.tokenize import get_tokenizer
 from sphinxcontrib.spelling import filters  # isort:skip
 from tests import helpers  # isort:skip
 
+logger = logging.getLogger(__name__)
+
 # Replace the sphinx logger with a normal one so pytest can collect
 # the output.
 filters.logger = logging.getLogger("test.filters")
@@ -59,7 +61,6 @@ def test_acronym_unicode():
         "Finucane",
         "Gaynor",
         "Gonsiorowski",
-        "Hong",
         "Hong",
         "Huon",
         "Kampik",
@@ -109,8 +110,8 @@ def import_path(new_path):
 
 
 def test_importable_module_with_side_effets(tmpdir):
-    logging.debug("tmpdir %r", tmpdir)
-    logging.debug("cwd %r", os.getcwd())
+    logger.debug("tmpdir %r", tmpdir)
+    logger.debug("cwd %r", os.getcwd())
 
     parentdir = tmpdir.join("parent")
     parentdir.mkdir()

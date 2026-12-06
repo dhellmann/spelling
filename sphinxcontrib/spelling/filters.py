@@ -9,6 +9,7 @@ import builtins
 import importlib
 import subprocess
 import sys
+from typing import ClassVar
 
 import requests
 from enchant.tokenize import Filter, get_tokenizer, tokenize, unit_tokenize
@@ -46,7 +47,7 @@ class list_tokenize(tokenize):
 class ContractionFilter(Filter):
     """Strip common contractions from words."""
 
-    splits = {
+    splits: ClassVar[dict[str, list[str]]] = {
         "aren't": ["are", "not"],
         "can't": ["can", "not"],
         "could've": ["could", "have"],
@@ -215,7 +216,7 @@ class ImportableModuleFilter(Filter):
             self.sought_modules.add(word)
             try:
                 mod = importlib.util.find_spec(word)
-            except BaseException as err:
+            except BaseException as err:  # noqa: BLE001 - find_spec may raise SystemExit
                 # This could be an ImportError, SystemExit, some more detailed
                 # error out of distutils, or something else triggered
                 # by failing to be able to import a parent package to

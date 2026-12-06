@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from sphinx.domains import Domain
 
 from . import directive, role
@@ -6,17 +8,17 @@ from . import directive, role
 class SpellingDomain(Domain):
     name = "spelling"
     label = "Spelling Checker"
-    directives = {
+    directives: ClassVar = {
         "word-list": directive.SpellingDirective,
     }
-    roles = {"word": role.spelling_word, "ignore": role.spelling_ignore}
+    roles: ClassVar = {"word": role.spelling_word, "ignore": role.spelling_ignore}
 
     def get_objects(self):
         return []
 
     def resolve_xref(self, env, fromdocname, builder, typ, target, node, contnode):
         """resolve cross reference"""
-        return None
+        return
 
     def resolve_any_xref(self, env, fromdocname, builder, target, node, contnode):
         return []
