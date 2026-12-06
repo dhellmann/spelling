@@ -70,7 +70,7 @@ dependencies = [
     "pytest",
     "pytest-cov",
     "coverage!=4.4,>=4.0",
-    "ruff",
+    "ruff==0.17.6",
     "twine",
     "check-python-versions",
 ]
