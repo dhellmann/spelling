@@ -11,7 +11,7 @@ import tempfile
 
 def doit(*cmd, description="", cwd=None):
     print(f"\n[{description}]\nrunning: {' '.join(cmd)}")
-    completed = subprocess.run(cmd, cwd=cwd)
+    completed = subprocess.run(cmd, check=False, cwd=cwd)
     try:
         completed.check_returncode()
     except subprocess.CalledProcessError as err:
