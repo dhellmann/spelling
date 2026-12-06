@@ -117,7 +117,7 @@ def test_title(sphinx_project):
     ==========================================
     """,
     )
-    stdout, stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
     assert "(Speeling)" in output_text
 
 
@@ -133,7 +133,7 @@ def test_body(sphinx_project):
     There are several mispelled words in this txt.
     """,
     )
-    stdout, stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
     assert "(mispelled)" in output_text
     assert "(txt)" in output_text
 
@@ -157,7 +157,7 @@ def test_ignore_literals(sphinx_project):
 
     """,
     )
-    stdout, stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
     # The 'contents.spelling' output file should not have been
     # created, because the errors are ignored.
     assert output_text is None
@@ -200,7 +200,7 @@ def test_several_word_lists(sphinx_project):
     mispelled
     """,
     )
-    stdout, stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
     # Both of these should be fine now
     assert "(mispelled)" not in output_text
     assert "(txt)" not in output_text
@@ -230,7 +230,7 @@ def _wordlist_sphinx_project(tmpdir, conf_contents):
 
 
 def test_word_list_default(tmpdir):
-    srcdir, outdir, stdout, stderr, app = _wordlist_sphinx_project(
+    _srcdir, _outdir, _stdout, _stderr, app = _wordlist_sphinx_project(
         tmpdir,
         """
         extensions = ['sphinxcontrib.spelling']
@@ -242,7 +242,7 @@ def test_word_list_default(tmpdir):
 
 
 def test_one_word_list_str(tmpdir):
-    srcdir, outdir, stdout, stderr, app = _wordlist_sphinx_project(
+    _srcdir, _outdir, _stdout, _stderr, app = _wordlist_sphinx_project(
         tmpdir,
         """
         extensions = ['sphinxcontrib.spelling']
@@ -258,7 +258,7 @@ def test_multiple_word_list_str(tmpdir):
     # We don't expect anyone to set up their conf.py this way but it
     # simulates passing the configuration option from the command line
     # using -D.
-    srcdir, outdir, stdout, stderr, app = _wordlist_sphinx_project(
+    _srcdir, _outdir, _stdout, _stderr, app = _wordlist_sphinx_project(
         tmpdir,
         """
         extensions = ['sphinxcontrib.spelling']
@@ -272,7 +272,7 @@ def test_multiple_word_list_str(tmpdir):
 
 
 def test_multiple_word_list_list(tmpdir):
-    srcdir, outdir, stdout, stderr, app = _wordlist_sphinx_project(
+    _srcdir, _outdir, _stdout, _stderr, app = _wordlist_sphinx_project(
         tmpdir,
         """
         extensions = ['sphinxcontrib.spelling']
@@ -305,7 +305,7 @@ def test_ignore_file(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
     # The 'contents.spelling' output file should not have been
     # created, because the file is ignored.
     assert output_text is None
@@ -351,13 +351,12 @@ def test_docstrings(sphinx_project):
     """,
     )
 
-    with working_dir(srcdir / ".."):
-        with import_path(["."] + sys.path):
-            stdout, stderr, output_text = get_sphinx_output(
-                srcdir,
-                outdir,
-                "contents",
-            )
+    with working_dir(srcdir / ".."), import_path(["."] + sys.path):
+        _stdout, _stderr, output_text = get_sphinx_output(
+            srcdir,
+            outdir,
+            "contents",
+        )
 
     expected = "src/contents.rst:3: (vaule)  Pass a vaule\n"
     assert expected in output_text
@@ -374,7 +373,7 @@ def test_get_suggestions_to_show_all(sphinx_project):
     spelling_suggestion_limit = 0
     """,
     )
-    stdout, stderr, app = get_sphinx_app(srcdir, outdir, "contents")
+    _stdout, _stderr, app = get_sphinx_app(srcdir, outdir, "contents")
     results = app.builder.get_suggestions_to_show(["a", "b", "c"])
     assert len(results) == 3
 
@@ -390,7 +389,7 @@ def test_get_suggestions_to_show_limit(sphinx_project):
     spelling_suggestion_limit = 1
     """,
     )
-    stdout, stderr, app = get_sphinx_app(srcdir, outdir, "contents")
+    _stdout, _stderr, app = get_sphinx_app(srcdir, outdir, "contents")
     results = app.builder.get_suggestions_to_show(["a", "b", "c"])
     assert len(results) == 1
 
@@ -406,7 +405,7 @@ def test_get_suggestions_to_show_disabled(sphinx_project):
     spelling_suggestion_limit = 0
     """,
     )
-    stdout, stderr, app = get_sphinx_app(srcdir, outdir, "contents")
+    _stdout, _stderr, app = get_sphinx_app(srcdir, outdir, "contents")
     results = app.builder.get_suggestions_to_show(["a", "b", "c"])
     assert len(results) == 0
 
@@ -428,7 +427,7 @@ def test_captions(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -455,7 +454,7 @@ def test_legacy_directive(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -482,7 +481,7 @@ def test_domain_directive(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -505,7 +504,7 @@ def test_domain_role(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -528,7 +527,7 @@ def test_domain_role_multiple_words(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -551,7 +550,7 @@ def test_domain_role_output(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -583,7 +582,7 @@ def test_domain_ignore(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -609,7 +608,7 @@ def test_domain_ignore_multiple_words(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -633,7 +632,7 @@ def test_domain_ignore_output(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -670,7 +669,7 @@ def test_only_directive(sphinx_project):
     """,
     )
 
-    stdout, stderr, output_text = get_sphinx_output(
+    _stdout, _stderr, output_text = get_sphinx_output(
         srcdir,
         outdir,
         "contents",
@@ -746,7 +745,7 @@ extensions = ['sphinxcontrib.spelling', 'mock_none_source']
     # Without the fix, this will crash with:
     # TypeError: expected str, bytes or os.PathLike object, not NoneType
     # With the fix, it should handle None gracefully and produce output
-    stdout, stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
 
     # The spelling check should still work and find the misspelling
     assert output_text is not None

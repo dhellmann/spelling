@@ -7,6 +7,7 @@ import collections
 import importlib
 import os
 import tempfile
+from typing import ClassVar
 
 import docutils.nodes
 import docutils.utils
@@ -170,9 +171,9 @@ class SpellingBuilder(Builder):
         to_show = self.get_suggestions_to_show(suggestions)
         if not to_show:
             return ""
-        return "[" + ", ".join('"%s"' % s for s in to_show) + "]"
+        return "[" + ", ".join(f'"{s}"' for s in to_show) + "]"
 
-    TEXT_NODES = {
+    TEXT_NODES: ClassVar[set[str]] = {
         "block_quote",
         "caption",
         "paragraph",
@@ -217,9 +218,7 @@ class SpellingBuilder(Builder):
             if n.parent and n.parent.tagname not in self.TEXT_NODES:
                 return False
             # Nodes marked by the spelling:ignore role
-            if hasattr(n, "spellingIgnore"):
-                return False
-            return True
+            return not hasattr(n, "spellingIgnore")
 
         for node in doctree.findall(filter):
             # Get the location of the text being checked so we can
@@ -257,13 +256,7 @@ class SpellingBuilder(Builder):
                     logger.warning(msg)
                 elif self.config.spelling_verbose:
                     logger.info(msg)
-                yield "%s:%s: (%s) %s %s\n" % (
-                    source,
-                    lineno,
-                    word,
-                    self.format_suggestions(suggestions),
-                    context_line,
-                )
+                yield f"{source}:{lineno}: ({word}) {self.format_suggestions(suggestions)} {context_line}\n"
 
         self.checker.pop_filters()
         return

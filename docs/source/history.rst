@@ -27,6 +27,7 @@
 Next
 ====
 
+- Pin ruff in linter configuration and fix known issues.
 - Modernize packaging using hatch and hatchling.
 - List Python 3.13 as supported.
 - Add automatically generated documentation for key modules.
