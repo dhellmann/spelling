@@ -41,6 +41,9 @@
 - `#127 <https://github.com/sphinx-contrib/spelling/issues/127>`__ Add
   ``spelling_show_column`` configuration option to include 1-based column
   numbers in spelling error locations.
+- `#224 <https://github.com/sphinx-contrib/spelling/issues/224>`__ Add
+  ``spelling_ignore_version_words`` option to treat tokens from Sphinx
+  ``version`` and ``release`` values as known words.
 
 Bug Fixes
 ---------
