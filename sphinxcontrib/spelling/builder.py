@@ -220,7 +220,12 @@ class SpellingBuilder(Builder):
             # Nodes marked by the spelling:ignore role
             return not hasattr(n, "spellingIgnore")
 
-        for node in doctree.findall(filter):
+        try:
+            find_nodes = doctree.findall
+        except AttributeError:
+            find_nodes = doctree.traverse
+
+        for node in find_nodes(filter):
             # Get the location of the text being checked so we can
             # report it in the output file. Nodes from text that
             # comes in via an 'include' directive does not include

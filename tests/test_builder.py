@@ -8,6 +8,7 @@ import io
 import os
 import sys
 import textwrap
+from unittest.mock import Mock
 
 import pytest
 from sphinx.application import Sphinx
@@ -136,6 +137,18 @@ def test_body(sphinx_project):
     _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
     assert "(mispelled)" in output_text
     assert "(txt)" in output_text
+
+
+@pytest.mark.parametrize("method", ["traverse", "findall"])
+def test_document_traversal(sphinx_project, method):
+    srcdir, outdir = sphinx_project
+    _, _, app = get_sphinx_app(srcdir, outdir, "contents")
+    doctree = Mock(spec_set=[method])
+    walk = getattr(doctree, method)
+    walk.return_value = []
+
+    assert list(app.builder._find_misspellings("contents", doctree)) == []
+    walk.assert_called_once()
 
 
 def test_ignore_literals(sphinx_project):
