@@ -371,7 +371,8 @@ def test_docstrings(sphinx_project):
             "contents",
         )
 
-    expected = "src/contents.rst:3: (vaule)  Pass a vaule\n"
+    source_path = os.path.join("src", "contents.rst")
+    expected = f"{source_path}:3: (vaule)  Pass a vaule\n"
     assert expected in output_text
 
 
