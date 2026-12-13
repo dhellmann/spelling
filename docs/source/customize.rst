@@ -175,6 +175,25 @@ of a word.
 
   This text refers to :spelling:ignore:`docutils`.
 
+Excluding Included Content
+==========================
+
+When an ``include`` or ``csv-table`` directive reads a file, its text is
+checked as part of the enclosing document. Use Sphinx's ``only``
+directive with the expression ``not spelling`` to keep that content
+in other builds and skip it during the spelling build::
+
+  .. only:: not spelling
+
+     .. include:: generated-output.txt
+
+     .. csv-table::
+        :file: generated-data.csv
+        :header-rows: 1
+
+The surrounding document is still checked for spelling.
+
+
 .. _PyEnchant: https://github.com/rfk/pyenchant
 
 Custom Word Filters
