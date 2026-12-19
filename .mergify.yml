@@ -1,3 +1,19 @@
+queue_rules:
+  - name: default
+    merge_method: merge
+    merge_conditions:
+      - "check-success=build (docs:build)"
+      - "check-success=build (docs:check)"
+      - "check-success=build (test:lint)"
+      - "check-success=django"
+      - "check-success=build (3.10)"
+      - "check-success=build (3.11)"
+      - "check-success=build (3.12)"
+      - "check-success=build (3.13)"
+      - or:
+          - "check-success=history-update"
+          - "label=ci"
+
 pull_request_rules:
   - name: Add CI label
     conditions:
@@ -21,23 +37,13 @@ pull_request_rules:
         add:
           - mergify
 
-  - name: Automatic merge on approval
+  - name: Add approved pull request to merge queue
     conditions:
       - and:
-          - "check-success=build (docs:build)"
-          - "check-success=build (test:linter)"
-          - "check-success=build (docs:spelling)"
-          - "check-success=django"
-          - "check-success=build (3.10)"
-          - "check-success=build (3.11)"
-          - "check-success=build (3.12)"
           - "-draft"
-          - or:
-              - "check-success=history-update"
-              - "label=ci"
           - or:
               - "approved-reviews-by=dhellmann"
               - "author=dhellmann"
     actions:
-      merge:
-        method: merge
+      queue:
+        name: default
