@@ -27,6 +27,9 @@
 Next
 ====
 
+- Use deliberately misspelled words in the column and version tests so they
+  also pass with dictionaries that recognize ``useable`` and ``dev``.
+
 8.1.0
 =====
 
