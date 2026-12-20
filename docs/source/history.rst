@@ -27,6 +27,9 @@
 Next
 ====
 
+- Remove the temporary copy of combined word lists when the spelling
+  build finishes.
+
 8.1.0
 =====
 
