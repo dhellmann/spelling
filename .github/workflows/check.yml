@@ -13,16 +13,16 @@ jobs:
       fail-fast: false
       matrix:
         task:
-          - extra: docs
+          - name: docs:build
             command: >-
-              sphinx-build -W -j auto -b html -d docs/build/doctrees docs/source docs/build/html &&
-              sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
-          - extra: docs
-            command: sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
-          - extra: test
+              uv run --extra docs sphinx-build -W -j auto -b html -d docs/build/doctrees docs/source docs/build/html &&
+              uv run --extra docs sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
+          - name: docs:check
+            command: uv run --extra docs sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
+          - name: test:lint
             command: >-
-              ruff check sphinxcontrib integration_tests tests &&
-              ruff format --check sphinxcontrib integration_tests tests
+              uv run --extra test ruff check sphinxcontrib integration_tests tests &&
+              uv run --extra test ruff format --check sphinxcontrib integration_tests tests
 
     steps:
       - uses: actions/checkout@v7
@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Run ${{ matrix.extra }} checks
+      - name: Run ${{ matrix.task.name }}
         env:
           ENABLE_SPELLING: "1"
-        run: uv run --extra ${{ matrix.task.extra }} ${{ matrix.task.command }}
+        run: ${{ matrix.task.command }}
