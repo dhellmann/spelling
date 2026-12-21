@@ -29,6 +29,7 @@ Next
 
 - Remove the temporary copy of combined word lists when the spelling
   build finishes.
+- Replace Hatch-managed development environments with uv and package extras.
 
 8.1.0
 =====
