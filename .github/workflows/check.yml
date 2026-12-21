@@ -6,6 +6,7 @@ on:
 
 jobs:
   build:
+    name: build (${{ matrix.task.name }})
     runs-on: ubuntu-latest
     if: ${{ !startsWith(github.ref, 'refs/tags') }}
 
