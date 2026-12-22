@@ -20,6 +20,7 @@
    repo
    scm
    setuptools
+   shashwatmishra
    testrepository
    unicode
    unmaintained
